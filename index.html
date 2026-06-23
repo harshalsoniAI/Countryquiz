@@ -1396,6 +1396,14 @@ function normalise(s) {
 function escQ(s) { return s.replace(/'/g, "\\'").replace(/"/g, '&quot;'); }
 
 // ── INIT ──
+// Wire up pill groups for Flag Quiz settings
+['qs-continent','qs-difficulty','qs-mode','qs-timer','qs-count'].forEach(id => {
+  pillGroupBind(id, () => updateQuizCountNote());
+});
+// Wire up pill groups for Capital Quiz settings
+['cqs-continent','cqs-difficulty','cqs-mode','cqs-timer','cqs-count'].forEach(id => {
+  pillGroupBind(id, () => updateCapQuizCountNote());
+});
 updateQuizCountNote();
 updateCapQuizCountNote();
 </script>
